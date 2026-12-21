@@ -1,0 +1,92 @@
+#+title: Development Status & Continuation Handoff
+#+TAGS: me ai aiAndMe
+
+# Provenance (installed once by aiActivity.cs --- not regenerated):
+#   Date:      2026-12-21T04:52:41+00:00
+#   User:      bystar
+#   Templates: /bisos/apps/defaults/ai-templates
+#   Command:   /bisos/venv/py3/devbin/aiActivity.cs -i initiate --activity=bisos-pip
+
+####+BEGIN: b:ai:file/particulars
+* AI Working Context
+  Working Directory: /bisos/git/auth/bxRepos/bisos-pip/av
+  File: /bisos/git/auth/bxRepos/bisos-pip/av/AI-DevStatus.org
+  Activity: bisos-pip
+  Companion Docs: AI-WORKFLOW.org, AI-Activity.org, AI-DevStatus.org
+####+END:
+
+This file is a working-state handoff so development can continue on another
+machine (which has this repo but NOT the developer's =~=). It captures the
+architecture, what works, what is untested and the design decisions made so far.
+
+This file is maintained by Claude. Updates are typically triggered by the
+=/bx-status-update= slash command, after major interactions, or before a release.
+
+Note to a fresh Claude: this file is intentionally sparse at project start.
+Fill in the sections below when asked to update, following the structure provided.
+
+* Current State
+  <2026-12-21 Mon> bisos.av has a base (modeled on ../lcnt) and a first command, =avDispense=, whose
+  examples menu dispenses PDF, image, audio and video with selected tools. It is a seed: a directory can
+  hold an =avDispense.ncs= niche that sets the PDF and the seconds per page. Stage 2 (2.1) and Stage 3
+  (3.1, 3.2, 3.3) have Results; none is marked DONE yet. Stage 4 (which existing audio/video tools are
+  obsolete) is not started. Nothing is committed: the whole base is untracked.
+
+  Mohsen copied the generic =setup.py= and =pyproject.toml= and did a local install, before 3.3; the
+  installed copies are stale until =py3/pypiProc.sh= is run again.
+
+* Architecture
+  - =py3/bin/avDispense-seed.cs= :: the seed (csxu, seeded). csuList =bisos.av.avDispense_csu= and
+    =plantedCsu= (dropped when not planted); =ignoreUnknownParams=True=.
+  - =py3/bin/avDispense.cs= :: a symlink to =avDispense-seed.cs= (plain use, no niche).
+  - =py3/bisos/av/avDispense_seed.py= :: =seedCSXU='avDispense-seed.cs'=; an atexit hook calls
+    =plantWithWhich= so that running a plant runs the seed.
+  - =py3/bisos/av/avDispense_seedInfo.py= :: the singleton (=pdfFile=, =pageSeconds=), =setup()=,
+    =pdfFileGuess(dir)=, =ncsTemplate()=; defaults =presentation.pdf= and 10 seconds.
+  - =py3/bisos/av/avDispense_csu.py= :: =avStatus= (which of the seven programs are found), =nicheMe [<dir>]=
+    (writes =avDispense.ncs=, leaves an existing one alone), and =examples_csu()=: chapters Niche (when
+    planted), Status, SBOM, PDF, Image, Audio (mpv, vlc), Video (mpv, vlc).
+  - =py3/bin/av-sbom.pcs= :: self-contained apt list: vlc, pdf-presenter-console, impressive, evince,
+    okular, mpv, feh.
+  - =README.org= :: the files above, and the tools.
+
+* What Works
+  Tested with =PYTHONPATH=py3= and =py3/bin= first on PATH (not the installed copies):
+  - =avDispense.cs= prints the menu, with and without a =presentation.pdf= in the directory.
+  - =avDispense.cs -i avStatus=; =av-sbom.pcs -i aptPkgs_list= and =-i readme=.
+  - =avDispense.cs -i nicheMe= plants =avDispense.ncs= (then reports "in place"); =./avDispense.ncs= shows the
+    niche's PDF and =impressive -a <pageSeconds>=, or a WARNING when the PDF is missing. No atexit loop.
+  - The impressive form =/usr/bin/python3 -W ignore /usr/bin/impressive= prints its help (Mohsen ran it).
+
+* What Is Untested
+  - No viewer was launched from the menu (no display here); the =<file>= / =<dir>= placeholders must be
+    edited before a line is run.
+  - The plant through the installed package: needs =pypiProc.sh= first.
+  - =sbom_fullUpdate= (installing the seven tools); pyflakes (not in this venv).
+  - dblock bodies were copied from lcnt, not regenerated in Emacs. No Blee panel yet.
+
+* Key Design Decisions
+  - The examples menu is the interface: each line is a literal shell line, run by going to it in an Emacs
+    shell and hitting return. No =cs.Cmnd= per player.
+  - PDF lines name the niche's =pdfFile=, else =presentation.pdf= when present, else =<file.pdf>=.
+  - impressive is run as =/usr/bin/python3 -W ignore /usr/bin/impressive=: its =#!/usr/bin/env python3=
+    resolves to the BISOS venv's python, which has no pygame.
+  - Niching: =avDispense-seed.cs= is the seed and =avDispense.cs= a symlink to it. =.ncs= (niche cs)
+    only customizes the examples menu; parameters are =pdfFile= and =pageSeconds= only for now. A realm
+    niche will be =.rncs=, later (after bash =/bisos/core/bsip/bin/niche_lib.sh=; =bisos.b.niche= is a
+    half-done Python port).
+  - =av-sbom.pcs= is self-contained (inline =ap()=), with no Info module.
+  - Tools: =mplayer= dropped for =mpv=; =zathura=, =eog=, =gthumb=, =imv= not chosen; =okular= kept as the
+    full-featured PDF reader. Debian 13 names pdfpc's package =pdf-presenter-console=.
+
+* Records Outside This Repo
+  - First niche: =avDispense.ncs= in =/de/sys/lcnt/lgpc/rawBisos/permanent/examples/photosAudioSpan-yalda=
+    (repo =bxlcnt/bro_lcntBases-rawBisos=; =presentationEnFa.pdf=, 15 seconds).
+  - Lessons of this work went into the shared skills (repo =bxObjects/aiTemplates-DE=, =mother/_skills/=):
+    =bisos-pip-setup-py= (copy the generic setup.py / pyproject.toml), =sbom-authoring= (self-contained,
+    package names, Python-tool shebangs), =writing-cs-commands= (=examples_csu=, menu as interface),
+    =seeded-cs-commands= (plant suffixes =.pcs= =.spcs= =.ncs= =.rncs=, symlink to the seed).
+
+# Local Variables:
+# eval: (setq-local toc-org-max-depth 4)
+# End:

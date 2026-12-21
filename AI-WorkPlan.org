@@ -1,0 +1,308 @@
+#+title: Work Plan
+#+DATE: <2026-06-10 Wed 13:54>
+#+AUTHOR: Mohsen BANAN
+#+OPTIONS: toc:4
+#+TAGS: me ai aiAndMe
+
+# Provenance (installed once by aiActivity.cs --- not regenerated):
+#   Date:      2026-12-21T04:52:41+00:00
+#   User:      bystar
+#   Templates: /bisos/apps/defaults/ai-templates
+#   Command:   /bisos/venv/py3/devbin/aiActivity.cs -i initiate --activity=bisos-pip
+
+####+BEGIN: b:ai:file/particulars
+* AI Working Context
+  Working Directory: /bisos/git/auth/bxRepos/bisos-pip/av
+  File: /bisos/git/auth/bxRepos/bisos-pip/av/AI-WorkPlan.org
+  Activity: bisos-pip
+  Companion Docs: AI-WORKFLOW.org, AI-Activity.org, AI-DevStatus.org
+####+END:
+
+####+BEGIN: b:ai:workflow/driver
+*  [[elisp:(revert-buffer)][revert-buffer]] | [[elisp:(toggle-read-only)][read/wr]] | [[elisp:(show-all)][Show-All]]  [[elisp:(org-shifttab)][Overview]]  [[elisp:(progn (org-shifttab) (org-content))][Content]] | [[elisp:(delete-other-windows)][(1)]] | [[elisp:(progn (save-buffer) (kill-buffer))][S&Q]] [[elisp:(save-buffer)][Save]] [[elisp:(kill-buffer)][Quit]] [[elisp:(bury-buffer)][Bury]] [[elisp:(magit)][Magit]]
+*  [[elisp:(org-cycle)][AI Workflow Driver]]  --  *$Emacs*  *^Bash*  /@VS Code/  #prompt-claude  _!submit-claude_
+  State     :: (Refresh, on the Info line, shows the session)
+  Info      :: *[[elisp:(b:ai:workflow/driver/refresh)][$Refresh]]* | *[[elisp:(blee:bnsm:panel-goto "/bisos/panels/bisos-core/bisos-pip/bisos.aiActivity/newStart/_nodeBase_")][$Panel]]* | *[[elisp:(b:vscode:claude/dispatch)][$Transient]]* | *[[elisp:(b:vscode/partnerShow)][$partner]]* | *[[file:/bisos/git/bxRepos/blee/vscode-claude/README.org][$vscode-claude-README]]* | *[[file:/bisos/git/bxRepos/bisos-pip/aiActivity/README.org][$aiActivity-README]]*
+  newStart  :: *[[bashRun:vscodeClaude-assemble.cs -i fullCheck][$setup-check]]* | *[[bashRun:vscodeClaude-assemble.cs -i fullUpdate][$setup]]* | *[[elisp:(b:vscode/init)][$partner-init]]* | [[aiActivity:session-start][#session-start]] | _[[aiActivity:S=session-start][!session-start]]_
+  VS Code   :: *[[bashRunHere:vscode.cs][^vscode.cs]]* | *[[bashRunHere:vscodeClaude.cs][^vscodeClaude.cs]]* | /[[elisp:(b:vscode/fileOpen)][@Visit]]/ | /[[elisp:(b:vscode/rootOpen)][@root-window]]/   <- Ctrl+K Ctrl+E
+  Session   :: *[[elisp:(b:vscode:claude/sessionSelect)][$select-session]]* | [[aiActivity:session-start][#session-start]] | [[aiActivity:session-report][#session-report]] | [[aiActivity:session-summary][#session-summary]] | _[[aiActivity:S=session-start][!session-start]]_
+  Activity  :: *[[bashRunHere:aiActivity.cs][^aiActivity.cs]]* | [[aiActivity:activity-reach][#activity-reach]] | [[aiActivity:activity-report][#activity-report]] | _[[aiActivity:S=activity-reach][!activity-reach]]_
+  Read      :: [[aiActivity:status-read][#status-read]] | [[aiActivity:archive-read][#archive-read]] | [[aiActivity:ai-outputs][#ai-outputs]] | _[[aiActivity:S=status-read][!status-read]]_ | _[[aiActivity:S=archive-read][!archive-read]]_ | _[[aiActivity:S=ai-outputs][!ai-outputs]]_
+  Work      :: [[aiActivity:todo-do][#todo-do]] | [[aiActivity:todo-done][#todo-done]] | _[[aiActivity:S=todo-do][!todo-do]]_ | _[[aiActivity:S=todo-done][!todo-done]]_ | *[[elisp:(b:ai:workflow/driver/aiOutputsVisit)][$Visit-AiOutputs]]*
+  Record    :: [[aiActivity:status-update][#status-update]] | [[aiActivity:archive-update][#archive-update]] | [[aiActivity:context-trim][#context-trim]] | _[[aiActivity:S=status-update][!status-update]]_ | _[[aiActivity:S=archive-update][!archive-update]]_
+  Git       :: [[aiActivity:git-uncommitted-list][#git-uncommitted-list]] | [[aiActivity:git-commit-msg][#git-commit-msg]] | _[[aiActivity:S=git-uncommitted-list][!git-uncommitted-list]]_ | _[[aiActivity:S=git-commit-msg][!git-commit-msg]]_
+  Close     :: [[aiActivity:session-verify][#session-verify]] | [[aiActivity:skills-improve][#skills-improve]] | _[[aiActivity:S=git-commit-walk][!git-commit-walk]]_ | _[[aiActivity:S=git-pull-list-add][!git-pull-list-add]]_
+  newResume :: *[[bashRun:git -C /bxRepos/blee-binders/evolution pull --rebase][$outputs-pull]]* | *[[elisp:(b:ai:workflow/driver/pullListVisit)][$pull-list]]* | *[[bashRun:pipPkgsStatus.cs -i pkgsStatus][$pipPkgsStatus]]* | [[aiActivity:newResume-confirm][#newResume-confirm]] | _[[aiActivity:S=newResume-confirm][!newResume-confirm]]_
+
+####+END:
+
+This Work Plan file drives the AI collaborative development.
+Interactions are broken down into "Stages". Each Stage has a set
+of TODOs that I work with Claude to accomplish.
+
+Note to a fresh Claude: read this file together with AI-WORKFLOW.org,
+AI-Activity.org and AI-DevStatus.org to orient yourself. The =<<Context Confirmation>>=
+TODO below is the standard first step, or use =/bx-session-start= as the automated equivalent.
+TODOs tagged =:ai:= are assigned to Claude. After completing a TODO, summarize results
+under =----- Results: ------= and mark it DONE.
+
+
+* Overview, Purpose and Context
+
+<<Overview>>
+
+Description of the specifics of this particular AI-Activity comes here.
+
+
+* Stage 0: Confirm AI's Understanding of This Repo's Context
+
+Goal: Confirm AI's understanding of the context and capture that in [[Context Confirmation]] TODO.
+
+
+* Stage 0 TODOs
+** +
+** LOOP [#A] <<Context Confirmation>> for AI (typically triggered by /bx-session-start) :aiAndMe:
+SCHEDULED: <2026-06-09 Tue>
+Must be repeated each time a new Claude instance is started here.
+Based on the series of files starting from CLAUDE.md in this repo,
+describe succinctly what you have understood.
+Enumerate explicitly which files you have imported and which you have considered.
+Prompt the user to confirm that the desired/appropriate model (/model) is being used for this project.
+Since this is to be repeated, leave the todo tag as LOOP.
+** -
+
+* Stage 1: Misc Place Holder 
+
+<<Stage 1>>
+
+Goal: A placeholder for misc ideas and TODOs
+
+
+* Stage 1 TODOs (Misc)
+** +
+** TODO [#C] A Placeholder
+** -
+
+
+* Stage 2: Base Construction
+
+<<Stage 2>>
+
+Goal: Create a base for this repo similar to ../lcnt for
+the scope of bisos.av which is Audio and Video Recording/Processing/Disposition/Streaming/Delivery.
+
+A starting point .cs will be one for avDispense.cs
+
+For now just create place holders for avDispense.cs and av-sbom.pcs.
+
+In av-sbom.pcs make sure that vlc, pdfpc and impressive are included.
+
+bisos.av can be considered a lower layer for multi-media aspects of bisos.lcnt.
+
+* Stage 2 TODOs  -- In Progress
+** +
+** TODO [#A] <<2.1>> Implement [[Stage 2]]
+SCHEDULED: <2026-12-21 Mon 05:09>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this
+:BASE: this
+:FOUND: <2026-10-01 Thu 10:32>
+:END:
+Construct a starting point base for this repo based on ../lcnt
+----- Results: ------
+<2026-12-21 Mon> Base built from ../lcnt, with placeholders only (all untracked, nothing committed):
+- Top level: =_objectType_=, =_treeProc_=, =_tree_=, =ftoProc.sh=, =.gitignore=, =.gitattributes=, =README.org=.
+- =py3/=: =_objectType_=, =_treeProc_=, =_tree_=, =ftoProc.sh=, =pypiProc.sh=, =lh-agpl3-LICENSE.txt=,
+  =bisos/__init__.py= (namespace), =bisos/av/__init__.py=.
+- =py3/bisos/av/avDispense_csu.py= (a =avStatus= command and =examples_csu=).
+- =py3/bin/avDispense.cs= (csxu, csuList =bisos.av.avDispense_csu=), =py3/bin/av-sbom.pcs= (apt: vlc,
+  pdf-presenter-console, impressive), self-contained: its packages are listed inline, with no Info module.
+- pdfpc: on this Debian 13 the apt package is =pdf-presenter-console= (it installs =pdfpc=); there is no
+  package named =pdfpc=.
+Tested (PYTHONPATH=py3, nothing installed): =avDispense.cs= (examples), =-i avStatus= (all three programs
+report missing, as expected), =av-sbom.pcs -i aptPkgs_list= and =-i readme=, =py_compile= of the modules.
+Not done: =pypiProc.sh= not run (so no =setup.py=, =pyproject.toml=, =_description.org=, =README.rst=);
+no Blee panel (=py3/panels/bisos.av=); no sbom install (=sbom_fullUpdate=); pyflakes not available in
+this venv; dblock bodies were copied from lcnt, not regenerated in Emacs.
+Later the same day: Mohsen copied the generic =setup.py= and =pyproject.toml= into =py3/= and did a local install
+(the installed copies predate 3.3; reinstall with =pypiProc.sh=).
+** -
+
+* Stage 3: 
+
+<<Stage 3>>
+
+Goal: Build bxAvDispense.cs
+
+The scope of dispense is applying selected tools to pdf/images/video for the
+final purpose of usage.
+
+- PDF Dispensing
+  Looks for presentation.pdf in cur dir
+  -- impressive
+     delay between slides, loop-back
+  -- pdfpc
+  -- evince
+
+- Video Dispensing
+  -- vlc
+  
+- Audio and Music Dispensing
+  -- vlc
+  -- mplayer
+
+- Image and Photo Dispensing 
+
+* Stage 3 TODOs  -- In Progress
+** +
+** TODO [#A] <<3.1>> Decide Which tools we should choose
+SCHEDULED: <2026-12-21 Mon 05:09>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this
+:BASE: this
+:FOUND: <2026-10-01 Thu 10:32>
+:END:
+----- Results: ------
+<2026-12-21 Mon> Decided with Mohsen; tools by kind (Debian 13 apt names):
+| PDF               | =impressive= (unattended: delay between slides, loop-back), =pdfpc= (apt =pdf-presenter-console=, live talk, two screens), =evince= (plain viewer), =okular= (full-featured: annotations, forms, signatures; added later the same day) |
+| Video             | =vlc=, =mpv= |
+| Audio and music   | =vlc=, =mpv= (=mplayer= dropped: an old svn snapshot, =mpv= replaces it) |
+| Image and photo   | =feh= (slideshow with delay and loop) |
+Not chosen: =zathura= (minimal, keyboard driven, least like Acrobat Reader), =eog=, =gthumb=, =imv=.
+=okular= is the closest to Acrobat Reader but heavy (4.3 MB installed, pulls in KDE libraries).
+Done: =py3/bin/av-sbom.pcs= now lists vlc, pdf-presenter-console, impressive, evince, okular, mpv, feh (inline);
+=avStatus= in =avDispense_csu.py= reports all seven programs; =README.org= updated.
+Tested (PYTHONPATH=py3): =av-sbom.pcs -i aptPkgs_list= and =-i readme=; =avDispense.cs -i avStatus= (mpv and
+evince found, the other four missing: not installed here); =avDispense.cs= examples run.
+Not done: nothing installed (=sbom_fullUpdate=); =avDispense.cs= dispense commands themselves (the rest of Stage 3).
+Later: that avStatus run predates okular; with okular, five of the seven are missing here.
+** TODO [#A] <<3.2>> Evolution of avDispense.cs
+SCHEDULED: <2026-12-21 Mon 05:09>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this
+:BASE: this
+:FOUND: <2026-10-01 Thu 10:32>
+:END:
+avDispense.cs menu will look like this:
+- Chapter "Status and SBOM"
+  -- Status as is.
+  -- av-sbom.pcs
+- Chapter "PDF Dispensers"
+  -- impressive presentation.pdf or <file.pdf>
+  -- impressive [opts for delay and loop]
+  -- pdfpc presentation.pdf or <file.pdf>
+  -- pdfpc presentation.pdf or <file.pdf>
+  -- evince  presentation.pdf or <file.pdf>
+  -- okular presentation.pdf or <file.pdf>
+- Chapter "Image Dispensers"
+- Chapter "Audio Dispensers"
+- Chapter "Video Dispensers"
+----- Results: ------
+<2026-12-21 Mon> Decided with Mohsen: the examples menu is the interface. Each entry is a literal shell line
+(=literal()= in =examples_csu()=) that is run by going to the line and pressing return in an Emacs shell. So no new
+=cs.Cmnd= classes were needed. The second pdfpc line of the TODO was meant as a variant, not a duplicate.
+Done: =examples_csu()= in =py3/bisos/av/avDispense_csu.py= has the chapters Status, Software Bill Of Materials,
+PDF Dispensers (impressive, and with =-a 10 -w= for auto-advance and wrap; pdfpc, and with =-d 30= and =-s=
+variants; evince; okular), Image Dispensers (feh slideshow, recursive, randomized, one file), Audio Dispensers
+(mpv, mpv looped and shuffled, vlc) and Video Dispensers (mpv, mpv looped, vlc). The PDF lines name =presentation.pdf= when it exists in the current directory,
+else the placeholder =<file.pdf>= (checked each time the menu is shown); the others use =<file>= or =<dir>= to edit before running.
+Flags were checked against =impressive= man page, =pdfpc --help=, =feh= help and =mpv --list-options=.
+Tested (PYTHONPATH=py3): =avDispense.cs= prints the menu, in a directory without and with a =presentation.pdf=. No viewer was launched (no display here).
+Found by running it (Mohsen): plain =impressive= failed with "No module named 'pygame'". It is a Python script
+(=#!/usr/bin/env python3=) and in a BISOS shell =python3= is the venv's (=/bisos/venv/py3/dev-bisos3=), which has no
+pygame; the apt dependencies (python3-pygame, python3-pil, mupdf-tools, pdftk-java) were all installed. The menu now
+runs it as =/usr/bin/python3 -W ignore /usr/bin/impressive= (=-W ignore= hides its invalid-escape SyntaxWarnings).
+Verified: that form prints impressive's help; the plain form reproduces the error. av-sbom.pcs needs no change.
+Audio and Video Dispensers were then split per player (mpv, vlc), each with a file, a directory, a playlist
+(=.m3u=, which may be a video playlist), loop (=--loop-playlist=inf=, vlc =-L=), loop shuffled (=--shuffle=, vlc =-L -Z=)
+and repeat-one (=--loop-file=inf=, vlc =-R=). Flags checked with =vlc --help= and =mpv --list-options=.
+Not done: no menu line was run with a display; the =<file>= placeholders are not valid until edited.
+
+** TODO [#A] <<3.3>> Niching  avDispense.cs as a seed  and avDispense.ncs similar to .pcs
+SCHEDULED: <2026-12-21 Mon 05:09>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this
+:BASE: this
+:FOUND: <2026-10-01 Thu 10:32>
+:END:
+Consider the .pdf build in 
+/de/sys/lcnt/lgpc/rawBisos/permanent/examples/photosAudioSpan-yalda
+In that directory, I then want to have a avDispense.ncs which just
+specifify that the target file is going to be presentationEnFa.pdf
+and that per page display is going to be 15 seconds.
+In that case, running avDispense.ncs will provide the examples menu to
+me with those instead of .cs behaviour.
+.ncs is a form of .pcs and the implementation machinary is the same.
+But a .ncs typically just customizes the arguments and parameters
+of the examples menu.
+There is a bash implementation of niching.
+----- Results: ------
+<2026-12-21 Mon> Discussed, then done as decided with Mohsen:
+- Prior art: bash =/bisos/core/bsip/bin/niche_lib.sh= (a seed =foo.sh= and its plant =foo-niche.sh=, realm scopes
+  container/selected/site/controller/usageEnvs) and the half-done Python port =bisos.b.niche= (=nicheRun= is NOTYET).
+  =seedsLib= does not look at extensions: a plant is whatever calls =plantWithWhich=, so =.ncs= is only a name.
+- Decisions: parameters for now =pdfFile= and =pageSeconds= only; the seed is =avDispense-seed.cs= and =avDispense.cs= a
+  symlink to it; the command that plants is =-i nicheMe [<dir>]=; the realm niche will be =.rncs= (realm niche cs), later;
+  a missing PDF is a WARNING in the chapter heading.
+- Done: =py3/bisos/av/avDispense_seed.py= (atexit =plantWithWhich('avDispense-seed.cs')=), =avDispense_seedInfo.py= (the
+  singleton, =setup(pdfFile, pageSeconds)=, the =.ncs= template, =pdfFileGuess=), =avDispense_csu.py= (=nicheMe=; the menu reads
+  the niche: a Niche chapter, the PDF, =impressive -a <pageSeconds>=, the WARNING), =py3/bin/avDispense-seed.cs= (seeded csxu,
+  =plantedCsu=, =ignoreUnknownParams=True) and the symlink. =nicheMe= names =presentation.pdf=, else the one PDF in the directory,
+  with 10 seconds; an existing =avDispense.ncs= is left alone.
+- Planted =avDispense.ncs= in =/de/sys/lcnt/lgpc/rawBisos/permanent/examples/photosAudioSpan-yalda= (pdfFile=presentationEnFa.pdf,
+  pageSeconds=15): that repo is =bxlcnt/bro_lcntBases-rawBisos=; the file is untracked there.
+Tested (PATH=py3/bin first, PYTHONPATH=py3): plain =avDispense.cs= unchanged menu plus the nicheMe line; =nicheMe= in a scratch
+directory (planted, then "in place"); =./avDispense.ncs= with the PDF missing (WARNING) and present (=-a 15=); the same in the
+yalda directory. No atexit loop.
+Not done / to know: the installed copies in the venv are old; =plantWithWhich= finds =avDispense-seed.cs= on PATH, so the
+plant needs =pypiProc.sh= (reinstall) first, or the PATH as above. No viewer was launched. =.rncs= and the realm scopes are later.
+** -
+
+
+* Stage 4: 
+
+<<Stage 4>>
+
+Goal: Of exisiting tools and utilities, decide which are obsolete and which are relevant
+
+----------------
+/bisos/git/auth/bxRepos/blee-binders/desktop/multimedia/audio-in/fullUsagePanel-en.org
+find -L /bisos/core  -print | grep -i mmu
+/bisos/core/lcnt/bin/seedMmUnite.sh
+3cbd04516d1f-bystar# find -L /bisos/core  -print | grep -i audio
+/bisos/core/bsip/bin/pulseAudioManage.sh
+/bisos/core/bsip/bin/pulseAudioInfo.sh
+/bisos/core/lcnt/bin/lcaAudioVideoBinsPrep.sh
+/bisos/core/lcnt/bin/lcaAudioManage.sh
+/bisos/core/lcnt/bin/seedAudioProc.sh
+3cbd04516d1f-bystar# find -L /bisos/core  -print | grep -i video
+/bisos/core/lcnt/bin/lcaAudioVideoBinsPrep.sh
+---------------
+
+* Stage 4 TODOs  -- In Progress
+** +
+** TODO [#A] <<4.1>> Implement [[Stage 4]] 
+SCHEDULED: <2026-12-21 Mon 05:09>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this
+:BASE: this
+:FOUND: <2026-10-01 Thu 10:32>
+:END:
+----- Results: ------
+** -
+
+
+# Local Variables:
+# eval: (setq-local toc-org-max-depth 4)
+# eval: (setq-local org-log-done 'time)
+# End:

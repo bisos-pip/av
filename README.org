@@ -1,0 +1,16 @@
+#+title: bisos.av: Command Services (CS) and libraries for Audio and Video Recording, Processing, Disposition, Streaming and Delivery
+#+DATE: <2026-12-21 Mon>
+#+AUTHOR: Mohsen BANAN
+#+OPTIONS: toc:4
+
+* Overview
+
+bisos.av: Command Services (CS) and libraries for audio and video recording, processing, disposition,
+streaming and delivery. It is a lower layer for the multi-media aspects of bisos.lcnt.
+
+This is a starting point; the structure follows bisos.lcnt.
+
+| =avDispense-seed.cs= | The seed: the dispense command service, with the examples menu (=avDispense.cs= is a symlink to it) |
+| =avDispense.ncs= | A niche of the seed, planted in a directory by =avDispense.cs -i nicheMe=: its PDF and seconds a page |
+| =av-sbom.pcs=    | Software bill of materials: vlc, mpv, pdfpc (apt: pdf-presenter-console), impressive, evince, okular, feh |
+

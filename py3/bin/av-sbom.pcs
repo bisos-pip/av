@@ -1,0 +1,83 @@
+#!/usr/bin/env python
+
+""" #+begin_org
+* Overview and Relevant Pointers
+av-sbom.pcs
+The software bill of materials of bisos.av (placeholder): the programs that play audio and video and
+present PDFs and images: vlc, mpv, pdfpc, impressive, evince, okular and feh. bisos.av is a lower layer for the multi-media aspects of bisos.lcnt.
+On Debian 13 the apt package of pdfpc is pdf-presenter-console.
+#+end_org """
+
+from bisos import b
+from bisos.b import cs
+from bisos.b import b_io
+
+from bisos.sbom import pkgsSeed  # pkgsSeed.plantWithWhich("seedSbom.cs")
+
+ap = pkgsSeed.aptPkg
+
+aptPkgsList = [
+    ap("vlc"),                      # play audio and video
+    ap("pdf-presenter-console"),    # pdfpc: PDF presenter, two screens (Debian 13: no package named pdfpc)
+    ap("impressive"),               # PDF and image presentations
+    ap("evince"),                   # plain PDF viewer
+    ap("okular"),                   # full-featured PDF viewer (annotations, forms, signatures); pulls in KDE libraries
+    ap("mpv"),                      # lightweight audio and video player
+    ap("feh"),                      # images and photos, slideshow with delay and loop
+]
+
+pkgsSeed.setup(
+    aptPkgsList=aptPkgsList,
+)
+
+
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "readme" :extent "verify" :comment "Describe" :parsMand "" :parsOpt "" :argsMin 0 :argsMax 0 :pyInv ""
+""" #+begin_org
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<readme>>  *Describe*  =verify= ro=cli   [[elisp:(org-cycle)][| ]]
+#+end_org """
+class readme(cs.Cmnd):
+    cmndParamsMandatory = [ ]
+    cmndParamsOptional = [ ]
+    cmndArgsLen = {'Min': 0, 'Max': 0,}
+
+    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
+    def cmnd(self,
+             rtInv: cs.RtInvoker,
+             cmndOutcome: b.op.Outcome,
+    ) -> b.op.Outcome:
+        """Describe"""
+        failed = b_io.eh.badOutcome
+        callParamsDict = {}
+        if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, None).isProblematic():
+            return failed(cmndOutcome)
+####+END:
+        descriptionStr = """\
+bisos.av (placeholder): apt packages vlc, mpv, pdf-presenter-console (pdfpc), impressive, evince, okular, feh. Uses sudo.\
+"""
+        print(descriptionStr)
+
+        return cmndOutcome.set(
+            opError=b.op.OpError.Success,
+            opResults=None,
+        )
+
+
+def examples_csu() -> b.op.Outcome:
+    """Common Usage Examples for this Command-Service Unit"""
+
+    cmnd = cs.examples.cmndEnter
+    literal = cs.examples.execInsert
+
+    cmndOutcome = b.op.Outcome()
+
+    cs.examples.menuChapter('*Description*')
+    cmnd('readme', comment=" # An overview short description")
+
+    cs.examples.menuChapter('*Plan (read-only)*')
+    literal("av-sbom.pcs -i aptPkgs_list")
+
+    cs.examples.menuChapter('*Update (uses sudo)*')
+    literal("av-sbom.pcs -i sbom_fullUpdate")
+
+    cs.examples.menuChapter('*End-Of Examples*')
+    return cmndOutcome
