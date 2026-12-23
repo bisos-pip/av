@@ -267,13 +267,14 @@ plant needs =pypiProc.sh= (reinstall) first, or the PATH as above. No viewer was
 ** -
 
 
-* Stage 4: 
+* Stage 4: Capture Existing AV related tools into bisos.av
 
 <<Stage 4>>
 
 Goal: Of exisiting tools and utilities, decide which are obsolete and which are relevant
 
 ----------------
+lcaPhotosBinPrep.sh
 /bisos/git/auth/bxRepos/blee-binders/desktop/multimedia/audio-in/fullUsagePanel-en.org
 find -L /bisos/core  -print | grep -i mmu
 /bisos/core/lcnt/bin/seedMmUnite.sh
@@ -300,6 +301,35 @@ SCHEDULED: <2026-12-21 Mon 05:09>
 :END:
 ----- Results: ------
 ** -
+
+
+* Stage 5: Layer bisos.lcnt on top of bisos.av where appropriate
+
+<<Stage 5>>
+
+Goal: Consider layerings. bisos.av is general purpose and bisos.lcnt is lcnt specific.
+
+avAudioProc.cs  --- Processes audio files
+uniteAudio.cs  --- Processes lcnt mmUnite Audio files
+
+avDispose.cs, avDispose.pcs --- Disposes pdfs,etc in general
+lcntDispose.spcs  --- Disposes lcnt Results
+
+
+* Stage 5 TODOs  -- In Progress
+** +
+** TODO [#A] <<5.1>> Implement [[Stage 5]] 
+SCHEDULED: <2026-12-21 Mon 05:09>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this
+:BASE: this
+:FOUND: <2026-10-01 Thu 10:32>
+:END:
+----- Results: ------
+** -
+
 
 
 # Local Variables:
