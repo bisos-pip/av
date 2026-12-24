@@ -30,10 +30,12 @@ Fill in the sections below when asked to update, following the structure provide
   examples menu dispenses PDF, image, audio and video with selected tools. It is a seed: a directory can
   hold an =avDispense.ncs= niche that sets the PDF and the seconds per page. Stage 2 (2.1) and Stage 3
   (3.1, 3.2, 3.3) have Results; none is marked DONE yet. Stage 4 (which existing audio/video tools are
-  obsolete) is not started. Nothing is committed: the whole base is untracked.
+  obsolete) and Stage 5 (layering bisos.lcnt on bisos.av) are not started.
 
-  Mohsen copied the generic =setup.py= and =pyproject.toml= and did a local install, before 3.3; the
-  installed copies are stale until =py3/pypiProc.sh= is run again.
+  <2026-12-24 Thu> The base is committed (44f4c31) and bisos.av 0.1 is on PyPI (2d6dad0). Since then
+  (2.2): av is a capability --- =av-cbs.pcs= (CBS, type induct) and =av-assemble.cs= --- with a CBM leaf
+  =sys/cbm/collective/induct/av/= (gate =available=), and the repo is in bsip4's =bxRepos-gitist.pcs=.
+  0.1 predates the CBS: the next release carries it, and the leaf can then take a bootstrap.
 
 * Architecture
   - =py3/bin/avDispense-seed.cs= :: the seed (csxu, seeded). csuList =bisos.av.avDispense_csu= and
@@ -48,6 +50,10 @@ Fill in the sections below when asked to update, following the structure provide
     planted), Status, SBOM, PDF, Image, Audio (mpv, vlc), Video (mpv, vlc).
   - =py3/bin/av-sbom.pcs= :: self-contained apt list: vlc, pdf-presenter-console, impressive, evince,
     okular, mpv, feh.
+  - =py3/bin/av-cbs.pcs= :: the CBS, =cba_seed.setup(seedType="induct", sbom="av-sbom.pcs",
+    assemble="av-assemble.cs")=; =cbs_materialize= runs the sbom, then the assemble's =fullUpdate=.
+  - =py3/bin/av-assemble.cs= :: =fullUpdate= runs =toolchainCheck=: each program of the =programs= table
+    (from =avDispense_csu=) on PATH, and pygame in =/usr/bin/python3=; last line =av verify: ok= or =fail=.
   - =README.org= :: the files above, and the tools.
 
 * What Works
@@ -57,11 +63,16 @@ Fill in the sections below when asked to update, following the structure provide
   - =avDispense.cs -i nicheMe= plants =avDispense.ncs= (then reports "in place"); =./avDispense.ncs= shows the
     niche's PDF and =impressive -a <pageSeconds>=, or a WARNING when the PDF is missing. No atexit loop.
   - The impressive form =/usr/bin/python3 -W ignore /usr/bin/impressive= prints its help (Mohsen ran it).
+  - =av-assemble.cs -i fullUpdate=: all seven programs and pygame found, =av verify: ok= (2026-12-24).
+  - The leaf: menu, =cbm_control= (=available=), =cbm_materialize= skips by the gate, =cbm_verify= reports
+    skip; the induct =ftoBranchProc.spcs -i fto_treeList= lists it.
 
 * What Is Untested
   - No viewer was launched from the menu (no display here); the =<file>= / =<dir>= placeholders must be
     edited before a line is run.
   - The plant through the installed package: needs =pypiProc.sh= first.
+  - =cbm_enable= then =cbm_materialize= at the leaf (a real run of the CBS); it needs =av-cbs.pcs=,
+    =av-sbom.pcs= and =av-assemble.cs= on PATH, so a reinstall (=pypiProc.sh -i pkgReInstall=) first.
   - =sbom_fullUpdate= (installing the seven tools); pyflakes (not in this venv).
   - dblock bodies were copied from lcnt, not regenerated in Emacs. No Blee panel yet.
 
@@ -76,6 +87,13 @@ Fill in the sections below when asked to update, following the structure provide
     niche will be =.rncs=, later (after bash =/bisos/core/bsip/bin/niche_lib.sh=; =bisos.b.niche= is a
     half-done Python port).
   - =av-sbom.pcs= is self-contained (inline =ap()=), with no Info module.
+  - A new bisos.xxxx is brought in formally (Mohsen, 2026-12-24): its repo in bsip4's
+    =bxRepos-gitist.pcs=, its capability features (CBS, assemble with a verify line), a leaf under
+    =/bisos/platform/sys/cbm/collective/induct/=. Gate =available=: nothing materializes on planting.
+  - The leaf's =cbsSpec= is absolute (=/bisos/git/bxRepos/bisos-pip/av/py3/bin/av-cbs.pcs=), with no
+    =cbmBootstrap-sbom.pcs=, until a PyPI release carries the CBS; then =pp("bisos.av")= and a basename.
+  - av overlaps lcntMultiMedia's sbom (vlc, mpv, impressive on a VM); harmless (installed packages are
+    skipped). Stage 5 may make lcntMultiMedia rely on av instead.
   - Tools: =mplayer= dropped for =mpv=; =zathura=, =eog=, =gthumb=, =imv= not chosen; =okular= kept as the
     full-featured PDF reader. Debian 13 names pdfpc's package =pdf-presenter-console=.
 
@@ -86,6 +104,13 @@ Fill in the sections below when asked to update, following the structure provide
     =bisos-pip-setup-py= (copy the generic setup.py / pyproject.toml), =sbom-authoring= (self-contained,
     package names, Python-tool shebangs), =writing-cs-commands= (=examples_csu=, menu as interface),
     =seeded-cs-commands= (plant suffixes =.pcs= =.spcs= =.ncs= =.rncs=, symlink to the seed).
+    Second round (2026-12-24): =cbm-authorship= (a new bisos-pip package as a capability, per-branch
+    =branchesOrdered=, verify by exit status or last line), =sbom-authoring= (a real package's =func= runs
+    only while it is missing); and in =bxObjects/aiTemplates-workFlow=, =bx-git-commit-walk= (line 2 blank).
+  - The CBM leaf: =bxObjects/bro_rawBisos=, =bro_rawBisosPlatform/sys/cbm/collective/induct/av/= and =av= in
+    that branch's =ftoBranchProc.spcs=.
+  - The CBM catalog: =bxGenesis/start=, =rawBisosCBMs/README.org= (the induct table, and where the CBS is).
+  - The clone list: =bisos/bsip4=, =bin/bxRepos-gitist.pcs= (=bisos-pip/av=).
 
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)

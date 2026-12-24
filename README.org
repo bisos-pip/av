@@ -13,4 +13,6 @@ This is a starting point; the structure follows bisos.lcnt.
 | =avDispense-seed.cs= | The seed: the dispense command service, with the examples menu (=avDispense.cs= is a symlink to it) |
 | =avDispense.ncs= | A niche of the seed, planted in a directory by =avDispense.cs -i nicheMe=: its PDF and seconds a page |
 | =av-sbom.pcs=    | Software bill of materials: vlc, mpv, pdfpc (apt: pdf-presenter-console), impressive, evince, okular, feh |
+| =av-cbs.pcs=     | Capability bundle (CBS, type induct): =av-sbom.pcs=, then =av-assemble.cs=; its CBM leaf is =sys/cbm/collective/induct/av/= |
+| =av-assemble.cs= | =toolchainCheck=: every program above, and pygame in =/usr/bin/python3= for impressive; prints =av verify: ok= or =fail= |
 

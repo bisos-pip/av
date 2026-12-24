@@ -128,6 +128,34 @@ no Blee panel (=py3/panels/bisos.av=); no sbom install (=sbom_fullUpdate=); pyfl
 this venv; dblock bodies were copied from lcnt, not regenerated in Emacs.
 Later the same day: Mohsen copied the generic =setup.py= and =pyproject.toml= into =py3/= and did a local install
 (the installed copies predate 3.3; reinstall with =pypiProc.sh=).
+Later: committed in 44f4c31 (2026-12-21); bisos.av 0.1 on PyPI (2d6dad0).
+** TODO [#A] <<2.2>> bisos.av as a capability: clone list, CBS, induct leaf
+SCHEDULED: <2026-12-24 Thu>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this, bisos/bsip4, bxObjects/bro_rawBisos, bxGenesis/start
+:BASE: this
+:FOUND: <2026-12-24 Thu>
+:END:
+When a new bisos.xxxx is added: 1) it gets added to bxRepos-gitist.pcs 2) it has the Capability
+features 3) it gets an entry in /bisos/platform/sys/cbm/collective/induct, a formal way of bringing it
+additional features. Go through that process for bisos.av.
+----- Results: ------
+<2026-12-24 Thu> Done, modeled on bisos.lcnt's lcntMultiMedia (CBS and assemble) and the vscodeClaude leaf:
+- 1) =bisos-pip/av= in bsip4's =bin/bxRepos-gitist.pcs= (Mohsen; with =bisos-web/revealAudioSpanSlides= and
+  =blee-binders/relevant-info=, found missing by comparing the clones on disk with bisos.common's registry).
+- 2) =py3/bin/av-cbs.pcs= (type induct: =av-sbom.pcs=, then =av-assemble.cs=) and =py3/bin/av-assemble.cs=
+  (=fullUpdate= -> =toolchainCheck=: the seven programs and pygame in =/usr/bin/python3=; prints
+  =av verify: ok|fail=). The pygame check first failed falsely: its import prints a banner on stdout.
+- 3) Leaf =bro_rawBisosPlatform/sys/cbm/collective/induct/av/= in =bxObjects/bro_rawBisos=: =cbmProc.spcs=
+  (absolute =cbsSpec=, =verifySpec= the toolchainCheck), =cbmProc.control= =available=, no bootstrap (0.1 on
+  PyPI predates the CBS); =av= last in the branch's =branchesOrdered=. The catalog
+  (=bxGenesis/start/rawBisosCBMs/README.org=) has its row and where the CBS is.
+Tested: =av-assemble.cs -i fullUpdate= (=av verify: ok=), =av-cbs.pcs= menu, and at the leaf: menu,
+=cbm_control=, =cbm_materialize= (skipped by the gate), =cbm_verify= (skip), =fto_treeList= (lists av).
+Not done: =cbm_enable= and a real =cbm_materialize=; the reinstall that puts =av-cbs.pcs= and
+=av-assemble.cs= on PATH; a release carrying the CBS, then the leaf's bootstrap and basename =cbsSpec=.
 ** -
 
 * Stage 3: 
@@ -258,7 +286,8 @@ There is a bash implementation of niching.
   =plantedCsu=, =ignoreUnknownParams=True) and the symlink. =nicheMe= names =presentation.pdf=, else the one PDF in the directory,
   with 10 seconds; an existing =avDispense.ncs= is left alone.
 - Planted =avDispense.ncs= in =/de/sys/lcnt/lgpc/rawBisos/permanent/examples/photosAudioSpan-yalda= (pdfFile=presentationEnFa.pdf,
-  pageSeconds=15): that repo is =bxlcnt/bro_lcntBases-rawBisos=; the file is untracked there.
+  pageSeconds=15): that repo is =bxlcnt/bro_lcntBases-rawBisos=; the file is untracked there
+  (later committed, 2076965).
 Tested (PATH=py3/bin first, PYTHONPATH=py3): plain =avDispense.cs= unchanged menu plus the nicheMe line; =nicheMe= in a scratch
 directory (planted, then "in place"); =./avDispense.ncs= with the PDF missing (WARNING) and present (=-a 15=); the same in the
 yalda directory. No atexit loop.
