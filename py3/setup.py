@@ -55,7 +55,9 @@ def pkgVersion():
 requires = [ 
 "bisos",
 "bisos.b",
+"bisos.capability",
 "bisos.common",
+"bisos.csPlayer",
 "bisos.csSeed",
 "bisos.sbom",
 "checkdigit",
@@ -68,9 +70,11 @@ requires = [
 ####+BEGIN: b:py3:pypi:setup/scripts :comment ""
 
 scripts = [ 
-'bin/avDispense.cs',
-'bin/avDispense-seed.cs',
+'bin/av-assemble.cs',
+'bin/av-cbs.pcs',
 'bin/av-sbom.pcs',
+'bin/avDispense-seed.cs',
+'bin/avDispense.cs',
 ]
 ####+END:
 

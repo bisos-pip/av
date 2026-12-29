@@ -36,6 +36,8 @@ Fill in the sections below when asked to update, following the structure provide
   (2.2): av is a capability --- =av-cbs.pcs= (CBS, type induct) and =av-assemble.cs= --- with a CBM leaf
   =sys/cbm/collective/induct/av/= (gate =available=), and the repo is in bsip4's =bxRepos-gitist.pcs=.
   0.1 predates the CBS: the next release carries it, and the leaf can then take a bootstrap.
+  <2026-12-29 Tue> The leaf's gate is now =enabled= (Mohsen): bro_rawBisosPlatform is the regression tree,
+  where everything is tested. A full walk installs the seven tools; its =cbsSpec= is still absolute.
 
 * Architecture
   - =py3/bin/avDispense-seed.cs= :: the seed (csxu, seeded). csuList =bisos.av.avDispense_csu= and
@@ -107,6 +109,9 @@ Fill in the sections below when asked to update, following the structure provide
     Second round (2026-12-24): =cbm-authorship= (a new bisos-pip package as a capability, per-branch
     =branchesOrdered=, verify by exit status or last line), =sbom-authoring= (a real package's =func= runs
     only while it is missing); and in =bxObjects/aiTemplates-workFlow=, =bx-git-commit-walk= (line 2 blank).
+    Third round (2026-12-29): =walkable-tree-planting= (=leavesOrdered = []=), =cbm-authorship= (walk order and
+    walk roots; supplementary groups), =cbm-package-authorship= (PostgreSQL tenants), =bs-blee-emacs-server=
+    (the opening path of a dblock's "This File:").
   - The CBM leaf: =bxObjects/bro_rawBisos=, =bro_rawBisosPlatform/sys/cbm/collective/induct/av/= and =av= in
     that branch's =ftoBranchProc.spcs=.
   - The CBM catalog: =bxGenesis/start=, =rawBisosCBMs/README.org= (the induct table, and where the CBS is).
