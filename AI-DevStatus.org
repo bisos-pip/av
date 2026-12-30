@@ -126,6 +126,14 @@ Fill in the sections below when asked to update, following the structure provide
     (bro_rawBisos =web/astro=); the av, netbox and kvm leaves' bootstraps (bro_rawBisos AI-DevStatus.org);
     geneweb pinned to 7.1.0-beta3 (its 1.4); pipx held below 1.20 (bsip4 AI-DevStatus.org); facter and
     siteRegistrars split into Perf and Inv (facter 2.9, siteRegistrars 2.2).
+    Later the same day: the CBM walk order, =sys/cbm/cbmWalkOrder.spcs= (bisos.capability 7.1; documented in
+    blee-binders/bisos-core modelAndTerminology); the cmdb leaf =site/induct/cmdb= that fills NetBox (cmdb 2.3);
+    seven placeholder leaves and the =house/= tree (bro_rawBisos AI-DevStatus.org); the kvmImages capability
+    in bisos.vagrantBaseBoxes, its leaf, and the Debian 13 template fixes (vagrantBaseBoxes 2.1); bsip's
+    =lcaVagrantBinsPrep.sh= marked obsolete (bsip4 AI-DevStatus.org).
+    Fifth round of skill edits (2026-12-30, in =bxObjects/aiTemplates-DE=): =cbm-authorship= (the walk order,
+    placeholders, inducts that build artifacts, packer's UEFI firmware on Debian 13), =sbom-authoring=
+    (packer from HashiCorp's repository, Debian's vagrant-libvirt).
   - The CBM leaf: =bxObjects/bro_rawBisos=, =bro_rawBisosPlatform/sys/cbm/collective/induct/av/= and =av= in
     that branch's =ftoBranchProc.spcs=.
   - The CBM catalog: =bxGenesis/start=, =rawBisosCBMs/README.org= (the induct table, and where the CBS is).
