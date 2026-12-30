@@ -37,7 +37,11 @@ Fill in the sections below when asked to update, following the structure provide
   =sys/cbm/collective/induct/av/= (gate =available=), and the repo is in bsip4's =bxRepos-gitist.pcs=.
   0.1 predates the CBS: the next release carries it, and the leaf can then take a bootstrap.
   <2026-12-29 Tue> The leaf's gate is now =enabled= (Mohsen): bro_rawBisosPlatform is the regression tree,
-  where everything is tested. A full walk installs the seven tools; its =cbsSpec= is still absolute.
+  where everything is tested. A full walk installs the seven tools.
+  <2026-12-30 Wed> bisos.av 0.11 is on PyPI and carries the CBS. A rawBisosCbm run on a fresh deb13
+  container (2026-12-29) failed av: the leaf named the clone's CBS by absolute path, without a bootstrap,
+  so =av-sbom.pcs= was not on PATH. The leaf now has =cbmBootstrap-sbom.pcs= (=pp("bisos.av")=) and the
+  basename =cbsSpec= =av-cbs.pcs= (bro_rawBisos). Checked here: the bootstrap lists bisos.av, =cbm_verify= ok.
 
 * Architecture
   - =py3/bin/avDispense-seed.cs= :: the seed (csxu, seeded). csuList =bisos.av.avDispense_csu= and
@@ -92,8 +96,9 @@ Fill in the sections below when asked to update, following the structure provide
   - A new bisos.xxxx is brought in formally (Mohsen, 2026-12-24): its repo in bsip4's
     =bxRepos-gitist.pcs=, its capability features (CBS, assemble with a verify line), a leaf under
     =/bisos/platform/sys/cbm/collective/induct/=. Gate =available=: nothing materializes on planting.
-  - The leaf's =cbsSpec= is absolute (=/bisos/git/bxRepos/bisos-pip/av/py3/bin/av-cbs.pcs=), with no
-    =cbmBootstrap-sbom.pcs=, until a PyPI release carries the CBS; then =pp("bisos.av")= and a basename.
+  - The leaf has =cbmBootstrap-sbom.pcs= (=pp("bisos.av")=) and the basename =cbsSpec= =av-cbs.pcs= (since
+    2026-12-30, once 0.11 carried the CBS). Until then it named the clone by absolute path, which fails on a
+    fresh platform: the CBS calls =av-sbom.pcs= and =av-assemble.cs= by basename.
   - av overlaps lcntMultiMedia's sbom (vlc, mpv, impressive on a VM); harmless (installed packages are
     skipped). Stage 5 may make lcntMultiMedia rely on av instead.
   - Tools: =mplayer= dropped for =mpv=; =zathura=, =eog=, =gthumb=, =imv= not chosen; =okular= kept as the
@@ -112,6 +117,15 @@ Fill in the sections below when asked to update, following the structure provide
     Third round (2026-12-29): =walkable-tree-planting= (=leavesOrdered = []=), =cbm-authorship= (walk order and
     walk roots; supplementary groups), =cbm-package-authorship= (PostgreSQL tenants), =bs-blee-emacs-server=
     (the opening path of a dblock's "This File:").
+    Fourth round (2026-12-30): =cbm-authorship= (rpyc Perf and Inv as two capabilities; a refused CBS is
+    =disqualified=; convert a leaf in the session that releases its package), =sbom-authoring= (pipx held below
+    1.20), =cbm-package-authorship= (a withdrawn upstream asset), =bs-blee-emacs-server= (anchor on =BEGIN:=),
+    =astro-site-authorship= (Rolldown thread pool), =dblock-authoring= (a copied file's particulars).
+  - Work of this session outside this repo (2026-12-30), each recorded in its own repo: bisos.capability
+    =cbs_qualify= and the =disqualified= verdict (its AI-WorkPlan.org 5.8); platform.internal shows every leaf
+    (bro_rawBisos =web/astro=); the av, netbox and kvm leaves' bootstraps (bro_rawBisos AI-DevStatus.org);
+    geneweb pinned to 7.1.0-beta3 (its 1.4); pipx held below 1.20 (bsip4 AI-DevStatus.org); facter and
+    siteRegistrars split into Perf and Inv (facter 2.9, siteRegistrars 2.2).
   - The CBM leaf: =bxObjects/bro_rawBisos=, =bro_rawBisosPlatform/sys/cbm/collective/induct/av/= and =av= in
     that branch's =ftoBranchProc.spcs=.
   - The CBM catalog: =bxGenesis/start=, =rawBisosCBMs/README.org= (the induct table, and where the CBS is).
