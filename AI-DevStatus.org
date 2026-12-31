@@ -134,6 +134,10 @@ Fill in the sections below when asked to update, following the structure provide
     Fifth round of skill edits (2026-12-30, in =bxObjects/aiTemplates-DE=): =cbm-authorship= (the walk order,
     placeholders, inducts that build artifacts, packer's UEFI firmware on Debian 13), =sbom-authoring=
     (packer from HashiCorp's repository, Debian's vagrant-libvirt).
+  - Work of this session outside this repo (2026-12-31): the kvmImages box made a VM after its build ---
+    bisos/raw =rawBuildGuest.cs= =procGuest= and =rawBuildVag.py= (its AI-WorkPlan.org 3.6), the guest leaf
+    =bxObjects/bro_rawBisos/bro_sysChar_guest_freshDebian13=, =kvmImages-assemble.cs= =guestCreate= /
+    =guestCheck= (vagrantBaseBoxes 2.2), the catalog row (bxGenesis/start =rawBisosCBMs/README.org=).
   - The CBM leaf: =bxObjects/bro_rawBisos=, =bro_rawBisosPlatform/sys/cbm/collective/induct/av/= and =av= in
     that branch's =ftoBranchProc.spcs=.
   - The CBM catalog: =bxGenesis/start=, =rawBisosCBMs/README.org= (the induct table, and where the CBS is).
